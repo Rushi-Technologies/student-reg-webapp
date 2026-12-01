@@ -24,11 +24,11 @@
     <distributionManagement>
 		<repository>
 			<id>nexus</id>
-			<url>http://54.206.34.192:8081/repository/Student-Reg-Webapp/</url>
+			<url>http://13.55.106.197:8081/repository/Student-Reg-Webapp/</url>
 		</repository>
 		<snapshotRepository>
 			<id>nexus</id>
-			<url>http://54.206.34.192:8081/repository/Student-Reg-Webapp-Snapshot/</url>
+			<url>http://13.55.106.197:8081/repository/Student-Reg-Webapp-Snapshot/</url>
 		</snapshotRepository>
     </distributionManagement>
 
