@@ -27,7 +27,18 @@ node{
         
     }finally{
           def buildStatus = currentBuild.result ?: 'Success'
-            emailext body: "Please find the attached logs : ${env.BUILD_URL}", subject: "Project ${env.JOB_NAME} - BuildNumber ${BUILD_NUMBER} - BuildStatus ${buildStatus}", to: 'chandrahasa.yemireddy@gmail.com'
+            emailext (
+                subject: "Build ${currentBuild.currentResult}: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                body: """
+                    <h2>Build Status: ${buildStatus}</h2>
+                    <p><b>Project:</b> ${env.JOB_NAME}</p>
+                    <p><b>Build Number:</b> #${env.BUILD_NUMBER}</p>
+                    <p><b>Build URL:</b> <a href="${env.BUILD_URL}">${env.BUILD_URL}</a></p>
+                """,
+                mimeType: 'text/html',
+                to: 'chandrahasa.yemireddy.com',
+                attachLog: true
+            )
             if (buildStatus == 'Success'){
                 slackSend channel: '#ci-updates',  color: 'good', message: "Project: ${env.JOB_NAME} - BuildNumber: ${env.BUILD_NUMBER} - BuildStatus: ${buildStatus} - Build_URL: ${env.BUILD_URL}", tokenCredentialId: 'Slack_Token'      
             }else{
