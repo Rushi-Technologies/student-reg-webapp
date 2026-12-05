@@ -6,13 +6,13 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>com.rushi</groupId>
 	<artifactId>student-reg-webapp</artifactId>
-	<version>1.0-SNAPSHOT</version>
+	<version>1.0.1-SNAPSHOT</version>
 	<packaging>war</packaging>
 	<properties>
 		<java.version>11</java.version>
 		<maven.compiler.source>11</maven.compiler.source>
 		<maven.compiler.target>11</maven.compiler.target>
-		<sonar.host.url>http://13.239.227.73:9000/</sonar.host.url>
+		<sonar.host.url>http://54.252.173.197:9000/</sonar.host.url>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<sonar.coverage.jacoco.xmlReportPaths>target/site/jacoco/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
 		<sonar.sources>src/main/java</sonar.sources>
@@ -24,11 +24,11 @@
     <distributionManagement>
 		<repository>
 			<id>nexus</id>
-			<url>http://3.106.166.154:8081/repository/Student-Reg-Webapp/</url>
+			<url>http://32.236.114.188:8081/repository/Student-Reg-Webapp/</url>
 		</repository>
 		<snapshotRepository>
 			<id>nexus</id>
-			<url>http://3.106.166.154:8081/repository/Student-Reg-Webapp-Snapshot//</url>
+			<url>http://32.236.114.188:8081/repository/Student-Reg-Webapp-Snapshot//</url>
 		</snapshotRepository>
     </distributionManagement>
 
