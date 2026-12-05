@@ -9,7 +9,7 @@ node{
         }
 
         stage('Build'){
-            ${Mavan_Home}/bin/mvn clean package
+            sh "${Mavan_Home}/bin/mvn clean package"
         }
 
         stage('CodeQuality'){
