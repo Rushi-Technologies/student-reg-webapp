@@ -14,7 +14,7 @@ import java.util.List;
 public class RegistrationApiController {
 
    
-    private static final Logger logger = LoggerFactory.getLogger(RegistrationApiController.class)
+    private static final Logger logger = LoggerFactory.getLogger(RegistrationApiController.class);
    
     /**
      * Endpoint to fetch all registrations.
@@ -23,7 +23,7 @@ public class RegistrationApiController {
      * @return List of RegistrationForm objects
      */
 
-    @GetMapping("/api/registrations");
+    @GetMapping("/api/registrations")
     public List<HomeController.RegistrationForm> getRegistrations() {
         logger.info("Fetching all registrations");
         return HomeController.REGISTRATIONS;
