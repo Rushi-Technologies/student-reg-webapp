@@ -36,7 +36,7 @@ node{
                     <p><b>Build URL:</b> <a href="${env.BUILD_URL}">${env.BUILD_URL}</a></p>
                 """,
                 mimeType: 'text/html',
-                to: 'chandrahasa.yemireddy.com',
+                to: 'chandrahasa.yemireddy@gmail.com',
                 attachLog: true
             )
             if (buildStatus == 'Success'){
