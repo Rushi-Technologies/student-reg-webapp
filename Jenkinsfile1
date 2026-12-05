@@ -24,7 +24,7 @@ node{
     }catch(error){
         currentBuild.result = 'Failure'
     }finally{
-        def buildStatus ?: 'Success'
+        def buildStatus = currentBuild.result ?: 'Success'
         slackSend channel: '#ci-updates', message: "Project: ${env.JOB_NAME} - BuildNumber: ${env.BUILD_NUMBER} - BuildStatus: ${buildStatus}", tokenCredentialId: 'Slack_Token'      
     }
 }
