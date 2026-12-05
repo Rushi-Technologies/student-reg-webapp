@@ -23,7 +23,7 @@ public class RegistrationApiController {
      * @return List of RegistrationForm objects
      */
 
-    @GetMapping("/api/registrations")
+    @GetMapping("/api/registrations");
     public List<HomeController.RegistrationForm> getRegistrations() {
         logger.info("Fetching all registrations");
         return HomeController.REGISTRATIONS;
