@@ -1,0 +1,30 @@
+node{
+
+    try{
+
+        def Mavan_Home = tool name: 'Maven 3.9.1', type: 'maven'
+
+        stage('Pull the code'){
+            git branch: 'main', credentialsId: 'Git_Cred', url: 'https://github.com/ChandrahasaReddy-hub/student-reg-webapp.git'
+        }
+
+        stage('Build'){
+            ${Mavan_Home}/bin/mvn clean package
+        }
+
+        stage('CodeQuality'){
+            withCredentials([string(credentialsId: 'SonarToken', variable: 'Sonar')]) {
+                ${Mavan_Home}/bin/mvn clean verify sonar:sonar -Dsonar.token=${Sonar}
+            }
+        }
+
+        stage('Upload to Nexus'){
+            deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'Tomcat_Cred', path: '', url: 'http://16.176.160.172:8080/')], contextPath: null, war: 'target/student-reg-webapp.war'
+        }
+    }catch(error){
+        currentBuild.result = 'Failure'
+    }finally{
+        def buildStatus ?: 'Success'
+        slackSend channel: '#ci-updates', message: "Project: ${env.JOB_NAME} - BuildNumber: ${env.BUILD_NUMBER} - BuildStatus: ${buildStatus}", tokenCredentialId: 'Slack_Token'      
+    }
+}
