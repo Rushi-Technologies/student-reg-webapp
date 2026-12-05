@@ -14,7 +14,7 @@ node{
 
         stage('CodeQuality'){
             withCredentials([string(credentialsId: 'SonarToken', variable: 'Sonar')]) {
-                ${Mavan_Home}/bin/mvn clean verify sonar:sonar -Dsonar.token=${Sonar}
+               sh" ${Mavan_Home}/bin/mvn clean verify sonar:sonar -Dsonar.token=${Sonar} "
             }
         }
 
