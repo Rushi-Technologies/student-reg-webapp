@@ -23,11 +23,13 @@ node{
         }
     }catch(error){
         currentBuild.result = 'Failure'
-        slackSend channel: '#ci-updates',  color: 'danger', message: "Project: ${env.JOB_NAME} - BuildNumber: ${env.BUILD_NUMBER} - BuildStatus: ${buildStatus} - Build_URL: ${env.BUILD_URL}", tokenCredentialId: 'Slack_Token'
+        
     }finally{
         def buildStatus = currentBuild.result ?: 'Success'
         if (buildStatus == 'Success'){
             slackSend channel: '#ci-updates',  color: 'good', message: "Project: ${env.JOB_NAME} - BuildNumber: ${env.BUILD_NUMBER} - BuildStatus: ${buildStatus} - Build_URL: ${env.BUILD_URL}", tokenCredentialId: 'Slack_Token'      
+        }else{
+           slackSend channel: '#ci-updates',  color: 'danger', message: "Project: ${env.JOB_NAME} - BuildNumber: ${env.BUILD_NUMBER} - BuildStatus: ${buildStatus} - Build_URL: ${env.BUILD_URL}", tokenCredentialId: 'Slack_Token' 
         }
     }
 }
