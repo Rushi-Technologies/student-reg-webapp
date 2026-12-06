@@ -1,0 +1,40 @@
+pipeline{
+    agent any
+    tools {
+        maven 'Maven 3.9.1'
+    }
+
+    stages{
+        stage('Pull the code'){
+            steps{
+                git branch: 'main', credentialsId: 'Git_Cred', url: 'https://github.com/ChandrahasaReddy-hub/student-reg-webapp.git'
+            }
+        }
+
+        stage('Build'){
+            steps{
+                sh "mvn clean package"
+            }
+        }
+
+        stage('Check the code quality'){
+            steps{
+                withCredentials([string(credentialsId: 'SonarToken', variable: 'sonar')]) {
+                    sh "mvn clean verify sonar:sonar -Dsonar.token=${sonar}"
+                }
+            }
+        }
+
+        stage('Upload into Nexus'){
+            steps{
+                sh "mvn clean deploy"
+            }
+        }
+
+        stage('Deploy into Tomcat'){
+            steps{
+                echo "Deployed"
+            }
+        }
+    }
+}

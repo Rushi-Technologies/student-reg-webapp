@@ -12,7 +12,7 @@
 		<java.version>11</java.version>
 		<maven.compiler.source>11</maven.compiler.source>
 		<maven.compiler.target>11</maven.compiler.target>
-		<sonar.host.url>http://54.252.173.197:9000/</sonar.host.url>
+		<sonar.host.url>http://3.106.217.141:9000/</sonar.host.url>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<sonar.coverage.jacoco.xmlReportPaths>target/site/jacoco/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
 		<sonar.sources>src/main/java</sonar.sources>
@@ -24,11 +24,11 @@
     <distributionManagement>
 		<repository>
 			<id>nexus</id>
-			<url>http://32.236.114.188:8081/repository/Student-Reg-Webapp/</url>
+			<url>http://3.27.125.92:8081/repository/Student-Reg-Webapp/</url>
 		</repository>
 		<snapshotRepository>
 			<id>nexus</id>
-			<url>http://32.236.114.188:8081/repository/Student-Reg-Webapp-Snapshot//</url>
+			<url>http://3.27.125.92:8081/repository/Student-Reg-Webapp-Snapshot//</url>
 		</snapshotRepository>
     </distributionManagement>
 
