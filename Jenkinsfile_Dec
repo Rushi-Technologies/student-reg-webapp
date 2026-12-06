@@ -33,7 +33,13 @@ pipeline{
 
         stage('Deploy into Tomcat'){
             steps{
-                echo "Deployed"
+                sshagent(credentials: ['SSH_Key'], executable: '') {
+                    sh """
+                        ssh -o  StrictHostKeyChecking=no ec2-user@13.239.113.20 sudo systemctl stop tomcat
+                        ssh -o  StrictHostKeyChecking=no ec2-user@13.239.113.20 rm -f /opt/tomcat/webapps/student-reg-webapp.war
+                        scp -o StrictHostKeyChecking=no target/student-reg-webapp.war ec2-user@13.239.113.20:/opt/tomcat/webapps/
+                        ssh -o  StrictHostKeyChecking=no ec2-user@13.239.113.20 sudo systemctl start tomcat """
+                }
             }
         }
     }
