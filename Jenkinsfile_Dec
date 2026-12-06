@@ -60,6 +60,6 @@ pipeline{
 }
 
 def sendEmail(result){
-    emailext body: '''status: ${result}
-    Logs: ${env.BUILD_URL}''', subject: '${env.JOB_NAME} - ${env.BUILD_NUMBER}', to: 'chandrahasa.yemireddy@gmail.com'
+    emailext body: """status: ${result}
+    Logs: ${env.BUILD_URL}""", subject: "${env.JOB_NAME} - ${env.BUILD_NUMBER}", to: 'chandrahasa.yemireddy@gmail.com'
 }
