@@ -43,4 +43,23 @@ pipeline{
             }
         }
     }
+
+    post {
+        always {
+            cleanWs()
+        }
+
+        success {
+           sendEmail('Success') 
+        }
+
+        failure {
+            sendEmail('Failure')
+        }
+    }
+}
+
+def sendEmail(result){
+    emailext body: '''status: ${result}
+    Logs: ${env.BUILD_URL}''', subject: '${env.JOB_NAME} - ${env.BUILD_NUMBER}', to: 'chandrahasa.yemireddy@gmail.com'
 }
