@@ -6,7 +6,7 @@ node{
 
     
 
-        def MavenHome=tool name: 'Maven 3.9.1', type: 'maven'
+        def MavenHome = tool name: 'Maven 3.9.1', type: 'maven'
 
         stage('Build'){
             ${MavenHome}/bin/mvn clean package
