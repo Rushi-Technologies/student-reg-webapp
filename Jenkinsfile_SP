@@ -1,43 +1,40 @@
 properties([pipelineTriggers([githubPush()])])
-
 node{
-    def MavenHome = tool name: 'Maven 3.9.1', type: 'maven'
-    
+
+    def mavenHome = tool name: 'Maven 3.9.1', type: 'maven'
+
     try{
-
-    
-
-        
+        stage(Git Pull){
+            git branch: 'main', credentialsId: 'Git_Cred', url: 'https://github.com/ChandrahasaReddy-hub/student-reg-webapp.git'
+        }
 
         stage('Build'){
-            ${MavenHome}/bin/mvn clean package
+            sh "${mavenHome}/bin/mvn clean package"
         }
 
         stage('Code Quality'){
             withCredentials([string(credentialsId: 'SonarToken', variable: 'sonar')]) {
-                ${MavenHome}/bin/mvn clean verify sonar:sonar -Dsonar.token=${sonar}
+                sh "${mavenHome}/bin/mvn clean verify sonar:sonar -Dsonar.token=${sonar}"
             }
         }
 
-        stage('Upload'){
-            ${MavenHome}/bin/mvn clean deploy
+        stage('Upload to Nexus'){
+            sh "${mavenHome}/bin/mvn deploy"
         }
 
         stage('Deploy'){
             sshagent(credentials: ['SSH_Key'], executable: '') {
-                sh """ 
+                sh """
                     ssh -o StrictHostKeyChecking=no ec2-user@3.107.26.185 sudo systemctl stop tomcat
-                    ssh -o StrictHostKeyChecking=no ec2-user@3.107.26.185 rm -f student-reg-webapp.war
-                    scp -o target/student-reg-webapp.war ec2-user@3.107.26.185:/opt/tomcat/webapps/
-                    ssh -o StrictHostKeyChecking=no ec2-user@3.107.26.185 sudo systemctl start tomcat
-                    """
+                    ssh -o StrictHostKeyChecking=no ec2-user@3.107.26.185 rm -f /opt/tomat/webapps/student-reg-webapp.war
+                    scp -o StrictHostKeyChecking=no target/student-reg-webapp.war ec2-user@3.107.26.185:/opt/tomcat/webapps/
+                    ssh -o StrictHostKeyChecking=no ec2-user@3.107.26.185 sudo systemctl start tomcat """ 
             }
-
         }
     }catch(error){
         currentBuild.result = 'Failure'
     }finally{
         def buildStatus = currentBuild.result ?: 'Success'
-        slackSend channel: '#ci-updates', message: 'Project: ${env.JOB_NAME} - BuildNumber: ${env.BUILD_NUMBER} - BuildStatus: ${buildStatus} - Project URL: ${env.BUILD_URL}', tokenCredentialId: 'Slack_Token'
+        emailext body: '', subject: "${env.JOB_NAME} - ${env.BUILD_NUMBER} - ${buildStatus}", to: 'chandrahasa.yemireddy@gmail.com'
     }
-}
+ }
