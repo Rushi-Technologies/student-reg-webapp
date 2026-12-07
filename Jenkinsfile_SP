@@ -1,12 +1,13 @@
 properties([pipelineTriggers([githubPush()])])
 
 node{
-
+    def MavenHome = tool name: 'Maven 3.9.1', type: 'maven'
+    
     try{
 
     
 
-        def MavenHome = tool name: 'Maven 3.9.1', type: 'maven'
+        
 
         stage('Build'){
             ${MavenHome}/bin/mvn clean package
