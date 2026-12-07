@@ -4,7 +4,7 @@ node{
     def mavenHome = tool name: 'Maven 3.9.1', type: 'maven'
 
     try{
-        stage(Git Pull){
+        stage('Git Pull'){
             git branch: 'main', credentialsId: 'Git_Cred', url: 'https://github.com/ChandrahasaReddy-hub/student-reg-webapp.git'
         }
 
